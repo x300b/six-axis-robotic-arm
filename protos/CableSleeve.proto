@@ -1,0 +1,186 @@
+#VRML_SIM R2025a utf8
+
+PROTO CableSleeve [
+  field SFVec3f translation 0 0 0
+  field SFRotation rotation 0 0 1 0
+  field SFVec3f scale 1 1 1
+]
+{
+  Transform {
+    translation IS translation
+    rotation IS rotation
+    scale IS scale
+    children [
+      Pose {
+        rotation 1 0 0 1.5708
+        children [
+          Shape {
+            appearance DEF SLEEVE_INNER PBRAppearance {
+              baseColor 0.035 0.038 0.042
+              roughness 0.72
+              metalness 0.05
+            }
+            geometry Cylinder {
+              height 0.32
+              radius 0.012
+              subdivision 12
+            }
+          }
+        ]
+      }
+      Pose {
+        translation 0 0 -0.145
+        rotation 1 0 0 1.5708
+        children [
+          Shape {
+            appearance DEF SLEEVE_RING PBRAppearance {
+              baseColor 0.012 0.014 0.017
+              roughness 0.64
+              metalness 0.16
+            }
+            geometry DEF CABLE_RING Cylinder {
+              height 0.014
+              radius 0.024
+              subdivision 12
+            }
+          }
+        ]
+      }
+      Pose {
+        translation 0 0 -0.116
+        rotation 1 0 0 1.5708
+        children [
+          Shape {
+            appearance USE SLEEVE_RING
+            geometry USE CABLE_RING
+          }
+        ]
+      }
+      Pose {
+        translation 0 0 -0.087
+        rotation 1 0 0 1.5708
+        children [
+          Shape {
+            appearance USE SLEEVE_RING
+            geometry USE CABLE_RING
+          }
+        ]
+      }
+      Pose {
+        translation 0 0 -0.058
+        rotation 1 0 0 1.5708
+        children [
+          Shape {
+            appearance USE SLEEVE_RING
+            geometry USE CABLE_RING
+          }
+        ]
+      }
+      Pose {
+        translation 0 0 -0.029
+        rotation 1 0 0 1.5708
+        children [
+          Shape {
+            appearance USE SLEEVE_RING
+            geometry USE CABLE_RING
+          }
+        ]
+      }
+      Pose {
+        rotation 1 0 0 1.5708
+        children [
+          Shape {
+            appearance USE SLEEVE_RING
+            geometry USE CABLE_RING
+          }
+        ]
+      }
+      Pose {
+        translation 0 0 0.029
+        rotation 1 0 0 1.5708
+        children [
+          Shape {
+            appearance USE SLEEVE_RING
+            geometry USE CABLE_RING
+          }
+        ]
+      }
+      Pose {
+        translation 0 0 0.058
+        rotation 1 0 0 1.5708
+        children [
+          Shape {
+            appearance USE SLEEVE_RING
+            geometry USE CABLE_RING
+          }
+        ]
+      }
+      Pose {
+        translation 0 0 0.087
+        rotation 1 0 0 1.5708
+        children [
+          Shape {
+            appearance USE SLEEVE_RING
+            geometry USE CABLE_RING
+          }
+        ]
+      }
+      Pose {
+        translation 0 0 0.116
+        rotation 1 0 0 1.5708
+        children [
+          Shape {
+            appearance USE SLEEVE_RING
+            geometry USE CABLE_RING
+          }
+        ]
+      }
+      Pose {
+        translation 0 0 0.145
+        rotation 1 0 0 1.5708
+        children [
+          Shape {
+            appearance USE SLEEVE_RING
+            geometry USE CABLE_RING
+          }
+        ]
+      }
+      Pose {
+        translation -0.005 0 0
+        rotation 1 0 0 1.5708
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.72 0.09 0.025
+              roughness 0.58
+              metalness 0
+            }
+            geometry Cylinder {
+              height 0.335
+              radius 0.003
+              subdivision 8
+            }
+          }
+        ]
+      }
+      Pose {
+        translation 0.005 0 0
+        rotation 1 0 0 1.5708
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.95 0.48 0.025
+              roughness 0.58
+              metalness 0
+            }
+            geometry Cylinder {
+              height 0.335
+              radius 0.003
+              subdivision 8
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

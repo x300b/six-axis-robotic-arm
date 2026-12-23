@@ -1,0 +1,2163 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "../protos/LowCostServoArm.proto"
+EXTERNPROTO "../protos/HobbyServo.proto"
+EXTERNPROTO "../protos/LinkageGripper.proto"
+EXTERNPROTO "../protos/CableSleeve.proto"
+
+WorldInfo {
+  contactProperties [
+    ContactProperties {
+      material1 "conveyor_belt_material"
+      coulombFriction [
+        1.2
+      ]
+      softCFM 0.0001
+    }
+    ContactProperties {
+      material1 "gripper_pad"
+      coulombFriction [
+        1.35
+      ]
+      bounce 0
+      softERP 0.35
+      softCFM 0.002
+    }
+  ]
+}
+Viewpoint {
+  orientation -6.585028360296154e-09 -1.4704938818402565e-07 -0.9999999999999891 4.712385608419066
+  position 0 -6 1.4
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+Solid {
+  translation 0 0 -0.04
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.3 0.32 0.34
+        roughness 0.88
+        metalness 0
+      }
+      geometry Box {
+        size 8 8 0.08
+      }
+    }
+  ]
+  name "factory_floor"
+  boundingObject Box {
+    size 8 8 0.08
+  }
+}
+Robot {
+  translation 0 0 0.1
+  children [
+    Pose {
+      translation 0 0 0.02
+      children [
+        Shape {
+          appearance DEF ROBOT_BLACK_METAL PBRAppearance {
+            baseColor 0.018 0.021 0.025
+            roughness 0.3
+            metalness 0.72
+          }
+          geometry Box {
+            size 0.72 0.6 0.04
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.0575
+      children [
+        Shape {
+          appearance USE ROBOT_BLACK_METAL
+          geometry Box {
+            size 0.46 0.38 0.035
+          }
+        }
+      ]
+    }
+    HobbyServo {
+      translation 0 -0.18 0.135
+    }
+    CableSleeve {
+      translation 0.245 -0.18 0.175
+      scale 0.85 0.85 0.75
+    }
+    Pose {
+      translation -0.3 -0.24 0.047
+      rotation 1 0 0 1.5708
+      children [
+        Shape {
+          appearance DEF ROBOT_FASTENER PBRAppearance {
+            baseColor 0.52 0.55 0.58
+            roughness 0.18
+            metalness 0.9
+          }
+          geometry DEF BASE_BOLT Cylinder {
+            height 0.018
+            radius 0.015
+            subdivision 16
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.3 -0.24 0.047
+      rotation 1 0 0 1.5708
+      children [
+        Shape {
+          appearance USE ROBOT_FASTENER
+          geometry USE BASE_BOLT
+        }
+      ]
+    }
+    Pose {
+      translation -0.3 0.24 0.047
+      rotation 1 0 0 1.5708
+      children [
+        Shape {
+          appearance USE ROBOT_FASTENER
+          geometry USE BASE_BOLT
+        }
+      ]
+    }
+    Pose {
+      translation 0.3 0.24 0.047
+      rotation 1 0 0 1.5708
+      children [
+        Shape {
+          appearance USE ROBOT_FASTENER
+          geometry USE BASE_BOLT
+        }
+      ]
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        position -9.223436627499672e-07
+        axis 0 0 1
+        anchor 0 0 0.1
+        minStop -3.14159
+        maxStop 3.14159
+        dampingConstant 0.15
+        staticFriction 0.03
+      }
+      device [
+        RotationalMotor {
+          name "joint1"
+          maxVelocity 0.5
+          minPosition -3.14159
+          maxPosition 3.14159
+          maxTorque 45
+        }
+        PositionSensor {
+          name "joint1_sensor"
+        }
+      ]
+      endPoint Solid {
+        translation 0 0 0.1
+        rotation 0 0 -1 9.224288189734399e-07
+        children [
+          Pose {
+            translation 0 0 0.28
+            children [
+              LowCostServoArm {
+              }
+              HobbyServo {
+                translation 0 0 0.145
+                rotation 1 0 0 1.5708
+              }
+              CableSleeve {
+                translation 0.125 0 0
+                scale 1 1 1.45
+              }
+            ]
+          }
+          HingeJoint {
+            jointParameters HingeJointParameters {
+              position 3.041503966707332e-07
+              axis 0 1 0
+              anchor 0 0 0.56
+              minStop -1.5708
+              maxStop 1.5708
+              dampingConstant 0.15
+              staticFriction 0.03
+            }
+            device [
+              RotationalMotor {
+                name "joint2"
+                maxVelocity 0.5
+                minPosition -1.5708
+                maxPosition 1.5708
+                maxTorque 35
+              }
+              PositionSensor {
+                name "joint2_sensor"
+              }
+            ]
+            endPoint Solid {
+              translation 0 0 0.56
+              rotation 0 1 0 3.039252468104833e-07
+              children [
+                Pose {
+                  translation 0 0 0.3
+                  children [
+                    LowCostServoArm {
+                      scale 1 1 1.07143
+                    }
+                    HobbyServo {
+                      translation 0 0 0.165
+                      rotation 1 0 0 1.5708
+                    }
+                    CableSleeve {
+                      translation 0.125 0 0
+                      scale 1 1 1.55
+                    }
+                  ]
+                }
+                HingeJoint {
+                  jointParameters HingeJointParameters {
+                    position 1.5698260261140501e-07
+                    axis 0 1 0
+                    anchor 0 0 0.6
+                    minStop -2.2
+                    maxStop 2.2
+                    dampingConstant 0.14
+                    staticFriction 0.025
+                  }
+                  device [
+                    RotationalMotor {
+                      name "joint3"
+                      maxVelocity 0.5
+                      minPosition -2.2
+                      maxPosition 2.2
+                      maxTorque 25
+                    }
+                    PositionSensor {
+                      name "joint3_sensor"
+                    }
+                  ]
+                  endPoint Solid {
+                    translation 0 0 0.6
+                    rotation 0 1 0 1.5769906706002898e-07
+                    children [
+                      Pose {
+                        translation 0 0 0.275
+                        children [
+                          LowCostServoArm {
+                            scale 1 1 0.98214
+                          }
+                          HobbyServo {
+                            translation 0 0 0.13
+                          }
+                          CableSleeve {
+                            translation 0.125 0 0
+                            scale 1 1 1.4
+                          }
+                        ]
+                      }
+                      HingeJoint {
+                        jointParameters HingeJointParameters {
+                          position -1.2086257177988589e-07
+                          axis 0 0 1
+                          anchor 0 0 0.55
+                          minStop -3.14159
+                          maxStop 3.14159
+                          dampingConstant 0.12
+                          staticFriction 0.02
+                        }
+                        device [
+                          RotationalMotor {
+                            name "joint4"
+                            maxVelocity 0.5
+                            minPosition -3.14159
+                            maxPosition 3.14159
+                            maxTorque 12
+                          }
+                          PositionSensor {
+                            name "joint4_sensor"
+                          }
+                        ]
+                        endPoint Solid {
+                          translation 0 0 0.55
+                          rotation 0 0 -1 1.1920928955078128e-07
+                          children [
+                            Pose {
+                              translation 0 0 0.18
+                              children [
+                                LowCostServoArm {
+                                  scale 0.88 1 0.64286
+                                }
+                                HobbyServo {
+                                  translation 0 0 0.06
+                                  rotation 1 0 0 1.5708
+                                }
+                                CableSleeve {
+                                  translation 0.112 0 0
+                                  scale 0.9 0.9 0.82
+                                }
+                              ]
+                            }
+                            HingeJoint {
+                              jointParameters HingeJointParameters {
+                                position 2.747282792467961e-08
+                                axis 0 1 0
+                                anchor 0 0 0.36
+                                minStop -1.5708
+                                maxStop 1.5708
+                                dampingConstant 0.1
+                                staticFriction 0.02
+                              }
+                              device [
+                                RotationalMotor {
+                                  name "joint5"
+                                  maxVelocity 0.5
+                                  minPosition -1.5708
+                                  maxPosition 1.5708
+                                  maxTorque 8
+                                }
+                                PositionSensor {
+                                  name "joint5_sensor"
+                                }
+                              ]
+                              endPoint Solid {
+                                translation 0 0 0.36
+                                rotation 0 1 0 2.9802322387695313e-08
+                                children [
+                                  Pose {
+                                    translation 0 0 0.15
+                                    children [
+                                      LowCostServoArm {
+                                        scale 0.78 1 0.53571
+                                      }
+                                      HobbyServo {
+                                        translation 0 0 0.03
+                                      }
+                                      CableSleeve {
+                                        translation 0.1 0 0
+                                        scale 0.82 0.82 0.66
+                                      }
+                                    ]
+                                  }
+                                  HingeJoint {
+                                    jointParameters HingeJointParameters {
+                                      position 2.328408926996293e-12
+                                      axis 0 0 1
+                                      anchor 0 0 0.3
+                                      minStop -3.14159
+                                      maxStop 3.14159
+                                      dampingConstant 0.08
+                                      staticFriction 0.015
+                                    }
+                                    device [
+                                      RotationalMotor {
+                                        name "joint6"
+                                        maxVelocity 0.5
+                                        minPosition -3.14159
+                                        maxPosition 3.14159
+                                        maxTorque 5
+                                      }
+                                      PositionSensor {
+                                        name "joint6_sensor"
+                                      }
+                                    ]
+                                    endPoint Solid {
+                                      translation 0 0 0.3
+                                      children [
+                                        Pose {
+                                          translation 0 0 0.005
+                                          children [
+                                            Shape {
+                                              appearance USE ROBOT_BLACK_METAL
+                                              geometry Box {
+                                                size 0.24 0.14 0.02
+                                              }
+                                            }
+                                          ]
+                                        }
+                                        HobbyServo {
+                                          translation 0 0 0.088
+                                          rotation 1 0 0 1.5708
+                                        }
+                                        Pose {
+                                          translation -0.135 0 0.09
+                                          children [
+                                            Shape {
+                                              appearance USE ROBOT_BLACK_METAL
+                                              geometry DEF GRIPPER_CHEEK_PLATE Box {
+                                                size 0.022 0.16 0.12
+                                              }
+                                            }
+                                          ]
+                                        }
+                                        Pose {
+                                          translation 0.135 0 0.09
+                                          children [
+                                            Shape {
+                                              appearance USE ROBOT_BLACK_METAL
+                                              geometry USE GRIPPER_CHEEK_PLATE
+                                            }
+                                          ]
+                                        }
+                                        SliderJoint {
+                                          jointParameters JointParameters {
+                                            position -0.06500919534501944
+                                            axis 1 0 0
+                                            maxStop 0.06
+                                            dampingConstant 0.08
+                                            staticFriction 0.02
+                                          }
+                                          device [
+                                            LinearMotor {
+                                              name "left_finger_motor"
+                                              maxVelocity 0.006
+                                              maxPosition 0.06
+                                              maxForce 20
+                                            }
+                                            PositionSensor {
+                                              name "left_finger_sensor"
+                                            }
+                                          ]
+                                          endPoint Solid {
+                                            translation -0.06500919534501944 0 0.15
+                                            children [
+                                              LinkageGripper {
+                                                hidden linearVelocity_0 0.5078056310427925 4.1656731582820603e-07 -7.538350681457642e-07
+                                                hidden angularVelocity_0 -2.97089998588424e-10 -2.908650553690898e-05 -1.04316691593601e-05
+                                                translation 0.055 0 0
+                                                padTranslation -0.02900020154713332 4.804876306547625e-13 0.1799997645648057
+                                                padRotation 1.0546020682158091e-11 -1 1.0545420482410613e-11 1.570800000180654
+                                                touchSensorName "left_finger_touch"
+                                              }
+                                            ]
+                                            name "left_gripper_finger"
+                                            boundingObject Group {
+                                              children [
+                                                Pose {
+                                                  translation 0.055 0 0.02
+                                                  children [
+                                                    Box {
+                                                      size 0.055 0.13 0.04
+                                                    }
+                                                  ]
+                                                }
+                                                Pose {
+                                                  translation 0.043 -0.038 0.09
+                                                  rotation 0 1 0 -0.22
+                                                  children [
+                                                    Box {
+                                                      size 0.022 0.024 0.13
+                                                    }
+                                                  ]
+                                                }
+                                                Pose {
+                                                  translation 0.043 0.038 0.09
+                                                  rotation 0 1 0 -0.22
+                                                  children [
+                                                    Box {
+                                                      size 0.022 0.024 0.13
+                                                    }
+                                                  ]
+                                                }
+                                                Pose {
+                                                  translation 0.067 -0.038 0.115
+                                                  rotation 0 1 0 0.18
+                                                  children [
+                                                    Box {
+                                                      size 0.018 0.024 0.105
+                                                    }
+                                                  ]
+                                                }
+                                                Pose {
+                                                  translation 0.067 0.038 0.115
+                                                  rotation 0 1 0 0.18
+                                                  children [
+                                                    Box {
+                                                      size 0.018 0.024 0.105
+                                                    }
+                                                  ]
+                                                }
+                                                Pose {
+                                                  translation 0.055 0 0.18
+                                                  children [
+                                                    Box {
+                                                      size 0.05 0.08 0.14
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                            physics Physics {
+                                              density -1
+                                              mass 0.09
+                                              centerOfMass [
+                                                0.051 0 0.12
+                                              ]
+                                            }
+                                            linearVelocity 0.5078465462517388 1.557446069307006e-07 -2.6735733271712942e-08
+                                            angularVelocity -2.970900019172005e-10 -2.9086505703917292e-05 -1.0431669198197848e-05
+                                          }
+                                        }
+                                        SliderJoint {
+                                          jointParameters JointParameters {
+                                            position -0.06500925581612671
+                                            axis -1 0 0
+                                            maxStop 0.06
+                                            dampingConstant 0.08
+                                            staticFriction 0.02
+                                          }
+                                          device [
+                                            LinearMotor {
+                                              name "right_finger_motor"
+                                              maxVelocity 0.006
+                                              maxPosition 0.06
+                                              maxForce 20
+                                            }
+                                            PositionSensor {
+                                              name "right_finger_sensor"
+                                            }
+                                          ]
+                                          endPoint Solid {
+                                            translation 0.06500925581612671 0 0.15
+                                            children [
+                                              LinkageGripper {
+                                                hidden linearVelocity_0 -0.5078061018998223 -4.145284383597447e-07 7.882210275293969e-07
+                                                hidden angularVelocity_0 -2.742823832172016e-10 2.90870784436545e-05 -1.0431669161028298e-05
+                                                translation -0.055 0 0
+                                                padTranslation 0.029000201491725927 -2.8786827353802075e-13 0.1799997645566882
+                                                padRotation -6.831635574265752e-12 1 6.831974490921987e-12 1.5707999998684228
+                                                touchSensorName "right_finger_touch"
+                                              }
+                                            ]
+                                            name "right_gripper_finger"
+                                            boundingObject Group {
+                                              children [
+                                                Pose {
+                                                  translation -0.055 0 0.02
+                                                  children [
+                                                    Box {
+                                                      size 0.055 0.13 0.04
+                                                    }
+                                                  ]
+                                                }
+                                                Pose {
+                                                  translation -0.067 -0.038 0.09
+                                                  rotation 0 1 0 -0.22
+                                                  children [
+                                                    Box {
+                                                      size 0.022 0.024 0.13
+                                                    }
+                                                  ]
+                                                }
+                                                Pose {
+                                                  translation -0.067 0.038 0.09
+                                                  rotation 0 1 0 -0.22
+                                                  children [
+                                                    Box {
+                                                      size 0.022 0.024 0.13
+                                                    }
+                                                  ]
+                                                }
+                                                Pose {
+                                                  translation -0.043 -0.038 0.115
+                                                  rotation 0 1 0 0.18
+                                                  children [
+                                                    Box {
+                                                      size 0.018 0.024 0.105
+                                                    }
+                                                  ]
+                                                }
+                                                Pose {
+                                                  translation -0.043 0.038 0.115
+                                                  rotation 0 1 0 0.18
+                                                  children [
+                                                    Box {
+                                                      size 0.018 0.024 0.105
+                                                    }
+                                                  ]
+                                                }
+                                                Pose {
+                                                  translation -0.055 0 0.18
+                                                  children [
+                                                    Box {
+                                                      size 0.05 0.08 0.14
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                            physics Physics {
+                                              density -1
+                                              mass 0.09
+                                              centerOfMass [
+                                                -0.051 0 0.12
+                                              ]
+                                            }
+                                            linearVelocity -0.5078470171458411 -1.5373808983834864e-07 1.5154589369279282e-06
+                                            angularVelocity -2.7428238576819714e-10 2.9087078643491514e-05 -1.0431669199866066e-05
+                                          }
+                                        }
+                                      ]
+                                      name "link6_tool"
+                                      boundingObject Group {
+                                        children [
+                                          Pose {
+                                            translation 0 0 0.005
+                                            children [
+                                              Box {
+                                                size 0.24 0.14 0.02
+                                              }
+                                            ]
+                                          }
+                                          Pose {
+                                            translation 0 0 0.088
+                                            rotation 1 0 0 1.5708
+                                            children [
+                                              Box {
+                                                size 0.18 0.12 0.1
+                                              }
+                                            ]
+                                          }
+                                          Pose {
+                                            translation -0.135 0 0.09
+                                            children [
+                                              Box {
+                                                size 0.022 0.16 0.12
+                                              }
+                                            ]
+                                          }
+                                          Pose {
+                                            translation 0.135 0 0.09
+                                            children [
+                                              Box {
+                                                size 0.022 0.16 0.12
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                      physics Physics {
+                                        density -1
+                                        mass 0.35
+                                        centerOfMass [
+                                          0 0 0.08
+                                        ]
+                                      }
+                                      linearVelocity 6.737691084422539e-10 9.52416717856275e-10 -4.1796369032454097e-10
+                                      angularVelocity -2.856827218842485e-10 2.84669145808795e-10 -1.0431672930205374e-05
+                                    }
+                                  }
+                                ]
+                                name "link5"
+                                boundingObject Group {
+                                  children [
+                                    Pose {
+                                      translation 0 -0.095 0.15
+                                      children [
+                                        Box {
+                                          size 0.1248 0.025 0.3
+                                        }
+                                      ]
+                                    }
+                                    Pose {
+                                      translation 0 0.095 0.15
+                                      children [
+                                        Box {
+                                          size 0.1248 0.025 0.3
+                                        }
+                                      ]
+                                    }
+                                    Pose {
+                                      translation 0 0 0.01875
+                                      children [
+                                        Box {
+                                          size 0.1404 0.19 0.01875
+                                        }
+                                      ]
+                                    }
+                                    Pose {
+                                      translation 0 0 0.28125
+                                      children [
+                                        Box {
+                                          size 0.1404 0.19 0.01875
+                                        }
+                                      ]
+                                    }
+                                    Pose {
+                                      translation 0 0 0.18
+                                      children [
+                                        Box {
+                                          size 0.18 0.12 0.1
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                                physics Physics {
+                                  density -1
+                                  mass 0.28
+                                  centerOfMass [
+                                    0.01 0 0.15
+                                  ]
+                                }
+                                linearVelocity 5.754911352461879e-10 -1.0342655792508973e-07 -3.5095685088240963e-10
+                                angularVelocity -2.8571089652022127e-10 2.7501027887007927e-10 -1.0431716879129422e-05
+                              }
+                            }
+                          ]
+                          name "link4"
+                          boundingObject Group {
+                            children [
+                              Pose {
+                                translation 0 -0.095 0.18
+                                children [
+                                  Box {
+                                    size 0.1408 0.025 0.36
+                                  }
+                                ]
+                              }
+                              Pose {
+                                translation 0 0.095 0.18
+                                children [
+                                  Box {
+                                    size 0.1408 0.025 0.36
+                                  }
+                                ]
+                              }
+                              Pose {
+                                translation 0 0 0.0225
+                                children [
+                                  Box {
+                                    size 0.1584 0.19 0.0225
+                                  }
+                                ]
+                              }
+                              Pose {
+                                translation 0 0 0.3375
+                                children [
+                                  Box {
+                                    size 0.1584 0.19 0.0225
+                                  }
+                                ]
+                              }
+                              Pose {
+                                translation 0 0 0.24
+                                rotation 1 0 0 1.5708
+                                children [
+                                  Box {
+                                    size 0.18 0.12 0.1
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                          physics Physics {
+                            density -1
+                            mass 0.4
+                            centerOfMass [
+                              0.012 0 0.18
+                            ]
+                          }
+                          linearVelocity 4.54378474661597e-10 -1.2438901376836644e-07 -2.815242083897829e-10
+                          angularVelocity -2.843098674799683e-10 2.5368383490623656e-10 -1.0431747885653757e-05
+                        }
+                      }
+                    ]
+                    name "link3"
+                    boundingObject Group {
+                      children [
+                        Pose {
+                          translation 0 -0.095 0.275
+                          children [
+                            Box {
+                              size 0.16 0.025 0.55
+                            }
+                          ]
+                        }
+                        Pose {
+                          translation 0 0.095 0.275
+                          children [
+                            Box {
+                              size 0.16 0.025 0.55
+                            }
+                          ]
+                        }
+                        Pose {
+                          translation 0 0 0.034375
+                          children [
+                            Box {
+                              size 0.18 0.19 0.034375
+                            }
+                          ]
+                        }
+                        Pose {
+                          translation 0 0 0.515625
+                          children [
+                            Box {
+                              size 0.18 0.19 0.034375
+                            }
+                          ]
+                        }
+                        Pose {
+                          translation 0 0 0.405
+                          children [
+                            Box {
+                              size 0.18 0.12 0.1
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                    physics Physics {
+                      density -1
+                      mass 0.7
+                      centerOfMass [
+                        0.012 0 0.275
+                      ]
+                    }
+                    linearVelocity 3.136751590902052e-10 -1.1003343897620145e-07 -2.1145025032508005e-10
+                    angularVelocity -2.7461670679360884e-10 2.2147237888151296e-10 -9.223159468134896e-06
+                  }
+                }
+              ]
+              name "link2"
+              boundingObject Group {
+                children [
+                  Pose {
+                    translation 0 -0.095 0.3
+                    children [
+                      Box {
+                        size 0.16 0.025 0.6
+                      }
+                    ]
+                  }
+                  Pose {
+                    translation 0 0.095 0.3
+                    children [
+                      Box {
+                        size 0.16 0.025 0.6
+                      }
+                    ]
+                  }
+                  Pose {
+                    translation 0 0 0.0375
+                    children [
+                      Box {
+                        size 0.18 0.19 0.0375
+                      }
+                    ]
+                  }
+                  Pose {
+                    translation 0 0 0.5625
+                    children [
+                      Box {
+                        size 0.18 0.19 0.0375
+                      }
+                    ]
+                  }
+                  Pose {
+                    translation 0 0 0.465
+                    rotation 1 0 0 1.5708
+                    children [
+                      Box {
+                        size 0.18 0.12 0.1
+                      }
+                    ]
+                  }
+                ]
+              }
+              physics Physics {
+                density -1
+                mass 1
+                centerOfMass [
+                  0.015 0 0.3
+                ]
+              }
+              linearVelocity 1.6864948975195416e-10 -1.3789959985232099e-07 -1.416547661392542e-10
+              angularVelocity -2.4432533466895304e-10 1.6687459653998948e-10 -9.223218902627486e-06
+            }
+          }
+        ]
+        name "link1"
+        boundingObject Group {
+          children [
+            Pose {
+              translation 0 -0.095 0.28
+              children [
+                Box {
+                  size 0.16 0.025 0.56
+                }
+              ]
+            }
+            Pose {
+              translation 0 0.095 0.28
+              children [
+                Box {
+                  size 0.16 0.025 0.56
+                }
+              ]
+            }
+            Pose {
+              translation 0 0 0.035
+              children [
+                Box {
+                  size 0.18 0.19 0.035
+                }
+              ]
+            }
+            Pose {
+              translation 0 0 0.525
+              children [
+                Box {
+                  size 0.18 0.19 0.035
+                }
+              ]
+            }
+            Pose {
+              translation 0 0 0.425
+              rotation 1 0 0 1.5708
+              children [
+                Box {
+                  size 0.18 0.12 0.1
+                }
+              ]
+            }
+          ]
+        }
+        physics Physics {
+          density -1
+          mass 1.8
+          centerOfMass [
+            0.015 0 0.28
+          ]
+        }
+        linearVelocity 5.927513932153196e-11 -1.3811703454783262e-07 -7.091083868241791e-11
+        angularVelocity -1.6738563270381483e-10 9.040069781715252e-11 -9.223304636396146e-06
+      }
+    }
+  ]
+  name "six_dof_robot_arm"
+  boundingObject Group {
+    children [
+      Pose {
+        translation 0 0 0.02
+        children [
+          Box {
+            size 0.72 0.6 0.04
+          }
+        ]
+      }
+      Pose {
+        translation 0 0 0.0575
+        children [
+          Box {
+            size 0.46 0.38 0.035
+          }
+        ]
+      }
+      Pose {
+        translation 0 -0.18 0.135
+        children [
+          Box {
+            size 0.18 0.12 0.1
+          }
+        ]
+      }
+    ]
+  }
+  controller "robot_arm_controller"
+  supervisor TRUE
+}
+Solid {
+  children [
+    Pose {
+      translation 0 3.95 2.1
+      children [
+        Shape {
+          appearance DEF FACTORY_WALL_APPEARANCE PBRAppearance {
+            baseColor 0.68 0.7 0.72
+            roughness 0.82
+            metalness 0
+          }
+          geometry Box {
+            size 8 0.1 4.2
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -3.95 0 2.1
+      children [
+        Shape {
+          appearance USE FACTORY_WALL_APPEARANCE
+          geometry Box {
+            size 0.1 8 4.2
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 3.95 0 2.1
+      children [
+        Shape {
+          appearance USE FACTORY_WALL_APPEARANCE
+          geometry Box {
+            size 0.1 8 4.2
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -3.55 -3.5 2
+      children [
+        Shape {
+          appearance DEF STRUCTURAL_STEEL_APPEARANCE PBRAppearance {
+            baseColor 0.18 0.21 0.24
+            roughness 0.38
+            metalness 0.72
+          }
+          geometry DEF FACTORY_COLUMN Box {
+            size 0.22 0.22 4
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 3.55 -3.5 2
+      children [
+        Shape {
+          appearance USE STRUCTURAL_STEEL_APPEARANCE
+          geometry USE FACTORY_COLUMN
+        }
+      ]
+    }
+    Pose {
+      translation -3.55 3.5 2
+      children [
+        Shape {
+          appearance USE STRUCTURAL_STEEL_APPEARANCE
+          geometry USE FACTORY_COLUMN
+        }
+      ]
+    }
+    Pose {
+      translation 3.55 3.5 2
+      children [
+        Shape {
+          appearance USE STRUCTURAL_STEEL_APPEARANCE
+          geometry USE FACTORY_COLUMN
+        }
+      ]
+    }
+    Pose {
+      translation 0 -2.6 3.95
+      children [
+        Shape {
+          appearance USE STRUCTURAL_STEEL_APPEARANCE
+          geometry DEF CEILING_BEAM_X Box {
+            size 7.6 0.16 0.18
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 -0.8 3.95
+      children [
+        Shape {
+          appearance USE STRUCTURAL_STEEL_APPEARANCE
+          geometry USE CEILING_BEAM_X
+        }
+      ]
+    }
+    Pose {
+      translation 0 1 3.95
+      children [
+        Shape {
+          appearance USE STRUCTURAL_STEEL_APPEARANCE
+          geometry USE CEILING_BEAM_X
+        }
+      ]
+    }
+    Pose {
+      translation 0 2.8 3.95
+      children [
+        Shape {
+          appearance USE STRUCTURAL_STEEL_APPEARANCE
+          geometry USE CEILING_BEAM_X
+        }
+      ]
+    }
+    Pose {
+      translation -2.4 0 3.95
+      children [
+        Shape {
+          appearance USE STRUCTURAL_STEEL_APPEARANCE
+          geometry DEF CEILING_BEAM_Y Box {
+            size 0.16 7.6 0.18
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 3.95
+      children [
+        Shape {
+          appearance USE STRUCTURAL_STEEL_APPEARANCE
+          geometry USE CEILING_BEAM_Y
+        }
+      ]
+    }
+    Pose {
+      translation 2.4 0 3.95
+      children [
+        Shape {
+          appearance USE STRUCTURAL_STEEL_APPEARANCE
+          geometry USE CEILING_BEAM_Y
+        }
+      ]
+    }
+    Pose {
+      translation -1.6 -1.5 3.72
+      children [
+        Shape {
+          appearance DEF INDUSTRIAL_LIGHT_APPEARANCE PBRAppearance {
+            baseColor 0.92 0.94 1
+            roughness 0.25
+            metalness 0.05
+            emissiveColor 0.9 0.92 1
+          }
+          geometry DEF INDUSTRIAL_LIGHT_PANEL Box {
+            size 1.1 0.28 0.05
+          }
+        }
+        PointLight {
+          attenuation 0 0 1
+          color 0.92 0.95 1
+          intensity 0.75
+          location 0 0 -0.08
+          radius 5
+        }
+      ]
+    }
+    Pose {
+      translation 1.6 -1.5 3.72
+      children [
+        Shape {
+          appearance USE INDUSTRIAL_LIGHT_APPEARANCE
+          geometry USE INDUSTRIAL_LIGHT_PANEL
+        }
+        PointLight {
+          attenuation 0 0 1
+          color 0.92 0.95 1
+          intensity 0.75
+          location 0 0 -0.08
+          radius 5
+        }
+      ]
+    }
+    Pose {
+      translation -1.6 1.5 3.72
+      children [
+        Shape {
+          appearance USE INDUSTRIAL_LIGHT_APPEARANCE
+          geometry USE INDUSTRIAL_LIGHT_PANEL
+        }
+        PointLight {
+          attenuation 0 0 1
+          color 0.92 0.95 1
+          intensity 0.75
+          location 0 0 -0.08
+          radius 5
+        }
+      ]
+    }
+    Pose {
+      translation 1.6 1.5 3.72
+      children [
+        Shape {
+          appearance USE INDUSTRIAL_LIGHT_APPEARANCE
+          geometry USE INDUSTRIAL_LIGHT_PANEL
+        }
+        PointLight {
+          attenuation 0 0 1
+          color 0.92 0.95 1
+          intensity 0.75
+          location 0 0 -0.08
+          radius 5
+        }
+      ]
+    }
+  ]
+  name "factory_shell"
+  boundingObject Group {
+    children [
+      Pose {
+        translation 0 3.95 2.1
+        children [
+          Box {
+            size 8 0.1 4.2
+          }
+        ]
+      }
+      Pose {
+        translation -3.95 0 2.1
+        children [
+          Box {
+            size 0.1 8 4.2
+          }
+        ]
+      }
+      Pose {
+        translation 3.95 0 2.1
+        children [
+          Box {
+            size 0.1 8 4.2
+          }
+        ]
+      }
+      Pose {
+        translation -3.55 -3.5 2
+        children [
+          Box {
+            size 0.22 0.22 4
+          }
+        ]
+      }
+      Pose {
+        translation 3.55 -3.5 2
+        children [
+          Box {
+            size 0.22 0.22 4
+          }
+        ]
+      }
+      Pose {
+        translation -3.55 3.5 2
+        children [
+          Box {
+            size 0.22 0.22 4
+          }
+        ]
+      }
+      Pose {
+        translation 3.55 3.5 2
+        children [
+          Box {
+            size 0.22 0.22 4
+          }
+        ]
+      }
+    ]
+  }
+}
+Solid {
+  children [
+    Pose {
+      translation -2.2 0 0.006
+      children [
+        Shape {
+          appearance DEF SAFETY_YELLOW_APPEARANCE PBRAppearance {
+            baseColor 1 0.68 0.02
+            roughness 0.58
+            metalness 0
+          }
+          geometry DEF SAFETY_LINE_Y Box {
+            size 0.08 3.6 0.012
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 2.2 0 0.006
+      children [
+        Shape {
+          appearance USE SAFETY_YELLOW_APPEARANCE
+          geometry USE SAFETY_LINE_Y
+        }
+      ]
+    }
+    Pose {
+      translation 0 -1.8 0.006
+      children [
+        Shape {
+          appearance USE SAFETY_YELLOW_APPEARANCE
+          geometry DEF SAFETY_LINE_X Box {
+            size 4.4 0.08 0.012
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 1.8 0.006
+      children [
+        Shape {
+          appearance USE SAFETY_YELLOW_APPEARANCE
+          geometry USE SAFETY_LINE_X
+        }
+      ]
+    }
+    Pose {
+      translation -1.65 -2.05 0.007
+      children [
+        Shape {
+          appearance USE SAFETY_YELLOW_APPEARANCE
+          geometry DEF WALKWAY_STRIPE Box {
+            size 0.34 0.08 0.014
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -1.1 -2.05 0.007
+      children [
+        Shape {
+          appearance USE SAFETY_YELLOW_APPEARANCE
+          geometry USE WALKWAY_STRIPE
+        }
+      ]
+    }
+    Pose {
+      translation -0.55 -2.05 0.007
+      children [
+        Shape {
+          appearance USE SAFETY_YELLOW_APPEARANCE
+          geometry USE WALKWAY_STRIPE
+        }
+      ]
+    }
+    Pose {
+      translation 0 -2.05 0.007
+      children [
+        Shape {
+          appearance USE SAFETY_YELLOW_APPEARANCE
+          geometry USE WALKWAY_STRIPE
+        }
+      ]
+    }
+    Pose {
+      translation 0.55 -2.05 0.007
+      children [
+        Shape {
+          appearance USE SAFETY_YELLOW_APPEARANCE
+          geometry USE WALKWAY_STRIPE
+        }
+      ]
+    }
+    Pose {
+      translation 1.1 -2.05 0.007
+      children [
+        Shape {
+          appearance USE SAFETY_YELLOW_APPEARANCE
+          geometry USE WALKWAY_STRIPE
+        }
+      ]
+    }
+    Pose {
+      translation 1.65 -2.05 0.007
+      children [
+        Shape {
+          appearance USE SAFETY_YELLOW_APPEARANCE
+          geometry USE WALKWAY_STRIPE
+        }
+      ]
+    }
+  ]
+  name "factory_safety_markings"
+}
+Solid {
+  children [
+    Pose {
+      translation -2.2 -1.2 0.625
+      children [
+        Shape {
+          appearance DEF FENCE_APPEARANCE PBRAppearance {
+            baseColor 1 0.55 0.02
+            roughness 0.42
+            metalness 0.35
+          }
+          geometry DEF FENCE_POST Box {
+            size 0.07 0.07 1.25
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -2.2 0 0.625
+      children [
+        Shape {
+          appearance USE FENCE_APPEARANCE
+          geometry USE FENCE_POST
+        }
+      ]
+    }
+    Pose {
+      translation -2.2 1.2 0.625
+      children [
+        Shape {
+          appearance USE FENCE_APPEARANCE
+          geometry USE FENCE_POST
+        }
+      ]
+    }
+    Pose {
+      translation 2.2 -1.2 0.625
+      children [
+        Shape {
+          appearance USE FENCE_APPEARANCE
+          geometry USE FENCE_POST
+        }
+      ]
+    }
+    Pose {
+      translation 2.2 0 0.625
+      children [
+        Shape {
+          appearance USE FENCE_APPEARANCE
+          geometry USE FENCE_POST
+        }
+      ]
+    }
+    Pose {
+      translation 2.2 1.2 0.625
+      children [
+        Shape {
+          appearance USE FENCE_APPEARANCE
+          geometry USE FENCE_POST
+        }
+      ]
+    }
+    Pose {
+      translation -2.2 1.8 0.625
+      children [
+        Shape {
+          appearance USE FENCE_APPEARANCE
+          geometry USE FENCE_POST
+        }
+      ]
+    }
+    Pose {
+      translation -1.1 1.8 0.625
+      children [
+        Shape {
+          appearance USE FENCE_APPEARANCE
+          geometry USE FENCE_POST
+        }
+      ]
+    }
+    Pose {
+      translation 0 1.8 0.625
+      children [
+        Shape {
+          appearance USE FENCE_APPEARANCE
+          geometry USE FENCE_POST
+        }
+      ]
+    }
+    Pose {
+      translation 1.1 1.8 0.625
+      children [
+        Shape {
+          appearance USE FENCE_APPEARANCE
+          geometry USE FENCE_POST
+        }
+      ]
+    }
+    Pose {
+      translation 2.2 1.8 0.625
+      children [
+        Shape {
+          appearance USE FENCE_APPEARANCE
+          geometry USE FENCE_POST
+        }
+      ]
+    }
+    Pose {
+      translation -2.2 -1.8 0.625
+      children [
+        Shape {
+          appearance USE FENCE_APPEARANCE
+          geometry USE FENCE_POST
+        }
+      ]
+    }
+    Pose {
+      translation -1.5 -1.8 0.625
+      children [
+        Shape {
+          appearance USE FENCE_APPEARANCE
+          geometry USE FENCE_POST
+        }
+      ]
+    }
+    Pose {
+      translation 1.5 -1.8 0.625
+      children [
+        Shape {
+          appearance USE FENCE_APPEARANCE
+          geometry USE FENCE_POST
+        }
+      ]
+    }
+    Pose {
+      translation 2.2 -1.8 0.625
+      children [
+        Shape {
+          appearance USE FENCE_APPEARANCE
+          geometry USE FENCE_POST
+        }
+      ]
+    }
+    Pose {
+      translation -2.2 0 0.48
+      children [
+        Shape {
+          appearance USE FENCE_APPEARANCE
+          geometry DEF FENCE_SIDE_RAIL Box {
+            size 0.055 3.6 0.055
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -2.2 0 0.96
+      children [
+        Shape {
+          appearance USE FENCE_APPEARANCE
+          geometry USE FENCE_SIDE_RAIL
+        }
+      ]
+    }
+    Pose {
+      translation 2.2 0 0.48
+      children [
+        Shape {
+          appearance USE FENCE_APPEARANCE
+          geometry USE FENCE_SIDE_RAIL
+        }
+      ]
+    }
+    Pose {
+      translation 2.2 0 0.96
+      children [
+        Shape {
+          appearance USE FENCE_APPEARANCE
+          geometry USE FENCE_SIDE_RAIL
+        }
+      ]
+    }
+    Pose {
+      translation 0 1.8 0.48
+      children [
+        Shape {
+          appearance USE FENCE_APPEARANCE
+          geometry DEF FENCE_BACK_RAIL Box {
+            size 4.4 0.055 0.055
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 1.8 0.96
+      children [
+        Shape {
+          appearance USE FENCE_APPEARANCE
+          geometry USE FENCE_BACK_RAIL
+        }
+      ]
+    }
+    Pose {
+      translation -1.85 -1.8 0.48
+      children [
+        Shape {
+          appearance USE FENCE_APPEARANCE
+          geometry DEF FENCE_FRONT_RAIL Box {
+            size 0.7 0.055 0.055
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -1.85 -1.8 0.96
+      children [
+        Shape {
+          appearance USE FENCE_APPEARANCE
+          geometry USE FENCE_FRONT_RAIL
+        }
+      ]
+    }
+    Pose {
+      translation 1.85 -1.8 0.48
+      children [
+        Shape {
+          appearance USE FENCE_APPEARANCE
+          geometry USE FENCE_FRONT_RAIL
+        }
+      ]
+    }
+    Pose {
+      translation 1.85 -1.8 0.96
+      children [
+        Shape {
+          appearance USE FENCE_APPEARANCE
+          geometry USE FENCE_FRONT_RAIL
+        }
+      ]
+    }
+  ]
+  name "robot_safety_fence"
+  boundingObject Group {
+    children [
+      Pose {
+        translation -2.2 0 0.625
+        children [
+          Box {
+            size 0.07 3.6 1.25
+          }
+        ]
+      }
+      Pose {
+        translation 2.2 0 0.625
+        children [
+          Box {
+            size 0.07 3.6 1.25
+          }
+        ]
+      }
+      Pose {
+        translation 0 1.8 0.625
+        children [
+          Box {
+            size 4.4 0.07 1.25
+          }
+        ]
+      }
+      Pose {
+        translation -1.85 -1.8 0.625
+        children [
+          Box {
+            size 0.7 0.07 1.25
+          }
+        ]
+      }
+      Pose {
+        translation 1.85 -1.8 0.625
+        children [
+          Box {
+            size 0.7 0.07 1.25
+          }
+        ]
+      }
+    ]
+  }
+}
+Solid {
+  translation -1.55 0.95 0.65
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.58 0.61 0.64
+        roughness 0.38
+        metalness 0.58
+      }
+      geometry Box {
+        size 0.5 0.36 1.3
+      }
+    }
+    Pose {
+      translation 0 -0.185 0.1
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.18 0.2 0.22
+            roughness 0.48
+            metalness 0.4
+          }
+          geometry Box {
+            size 0.34 0.02 0.52
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -0.1 -0.201 0.22
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.1 0.8 0.18
+            roughness 0.35
+            emissiveColor 0.04 0.28 0.06
+          }
+          geometry Box {
+            size 0.055 0.012 0.055
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 -0.201 0.22
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.95 0.72 0.05
+            roughness 0.35
+            emissiveColor 0.28 0.18 0.02
+          }
+          geometry Box {
+            size 0.055 0.012 0.055
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.1 -0.201 0.22
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.85 0.04 0.03
+            roughness 0.42
+          }
+          geometry Box {
+            size 0.055 0.012 0.055
+          }
+        }
+      ]
+    }
+  ]
+  name "robot_control_cabinet"
+  boundingObject Box {
+    size 0.5 0.36 1.3
+  }
+}
+Robot {
+  translation 0 -1.05 0
+  children [
+    Pose {
+      translation 0 -0.32 0.53
+      children [
+        Shape {
+          appearance DEF CONVEYOR_FRAME_APPEARANCE PBRAppearance {
+            baseColor 0.23 0.26 0.29
+            roughness 0.34
+            metalness 0.72
+          }
+          geometry DEF CONVEYOR_SIDE_FRAME Box {
+            size 2.6 0.08 0.14
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0.32 0.53
+      children [
+        Shape {
+          appearance USE CONVEYOR_FRAME_APPEARANCE
+          geometry USE CONVEYOR_SIDE_FRAME
+        }
+      ]
+    }
+    Pose {
+      translation -1.05 -0.28 0.25
+      children [
+        Shape {
+          appearance USE CONVEYOR_FRAME_APPEARANCE
+          geometry DEF CONVEYOR_LEG Box {
+            size 0.09 0.09 0.5
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -1.05 0.28 0.25
+      children [
+        Shape {
+          appearance USE CONVEYOR_FRAME_APPEARANCE
+          geometry USE CONVEYOR_LEG
+        }
+      ]
+    }
+    Pose {
+      translation 1.05 -0.28 0.25
+      children [
+        Shape {
+          appearance USE CONVEYOR_FRAME_APPEARANCE
+          geometry USE CONVEYOR_LEG
+        }
+      ]
+    }
+    Pose {
+      translation 1.05 0.28 0.25
+      children [
+        Shape {
+          appearance USE CONVEYOR_FRAME_APPEARANCE
+          geometry USE CONVEYOR_LEG
+        }
+      ]
+    }
+    Pose {
+      translation -1.05 0 0.46
+      children [
+        Shape {
+          appearance USE CONVEYOR_FRAME_APPEARANCE
+          geometry DEF CONVEYOR_CROSS_MEMBER Box {
+            size 0.08 0.64 0.08
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 1.05 0 0.46
+      children [
+        Shape {
+          appearance USE CONVEYOR_FRAME_APPEARANCE
+          geometry USE CONVEYOR_CROSS_MEMBER
+        }
+      ]
+    }
+    Pose {
+      translation 0 -0.335 0.76
+      children [
+        Shape {
+          appearance USE CONVEYOR_FRAME_APPEARANCE
+          geometry DEF CONVEYOR_SIDE_RAIL Box {
+            size 2.6 0.04 0.055
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0.335 0.76
+      children [
+        Shape {
+          appearance USE CONVEYOR_FRAME_APPEARANCE
+          geometry USE CONVEYOR_SIDE_RAIL
+        }
+      ]
+    }
+    Pose {
+      translation -1.05 -0.335 0.69
+      children [
+        Shape {
+          appearance USE CONVEYOR_FRAME_APPEARANCE
+          geometry DEF CONVEYOR_RAIL_POST Box {
+            size 0.04 0.04 0.18
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 -0.335 0.69
+      children [
+        Shape {
+          appearance USE CONVEYOR_FRAME_APPEARANCE
+          geometry USE CONVEYOR_RAIL_POST
+        }
+      ]
+    }
+    Pose {
+      translation 1.05 -0.335 0.69
+      children [
+        Shape {
+          appearance USE CONVEYOR_FRAME_APPEARANCE
+          geometry USE CONVEYOR_RAIL_POST
+        }
+      ]
+    }
+    Pose {
+      translation -1.05 0.335 0.69
+      children [
+        Shape {
+          appearance USE CONVEYOR_FRAME_APPEARANCE
+          geometry USE CONVEYOR_RAIL_POST
+        }
+      ]
+    }
+    Pose {
+      translation 0 0.335 0.69
+      children [
+        Shape {
+          appearance USE CONVEYOR_FRAME_APPEARANCE
+          geometry USE CONVEYOR_RAIL_POST
+        }
+      ]
+    }
+    Pose {
+      translation 1.05 0.335 0.69
+      children [
+        Shape {
+          appearance USE CONVEYOR_FRAME_APPEARANCE
+          geometry USE CONVEYOR_RAIL_POST
+        }
+      ]
+    }
+    Pose {
+      translation -1.08 0 0.605
+      rotation 1 0 0 1.5708
+      children [
+        Shape {
+          appearance DEF CONVEYOR_ROLLER_APPEARANCE PBRAppearance {
+            baseColor 0.48 0.51 0.54
+            roughness 0.24
+            metalness 0.82
+          }
+          geometry DEF CONVEYOR_ROLLER Cylinder {
+            height 0.56
+            radius 0.045
+            subdivision 16
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -0.72 0 0.605
+      rotation 1 0 0 1.5708
+      children [
+        Shape {
+          appearance USE CONVEYOR_ROLLER_APPEARANCE
+          geometry USE CONVEYOR_ROLLER
+        }
+      ]
+    }
+    Pose {
+      translation -0.36 0 0.605
+      rotation 1 0 0 1.5708
+      children [
+        Shape {
+          appearance USE CONVEYOR_ROLLER_APPEARANCE
+          geometry USE CONVEYOR_ROLLER
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.605
+      rotation 1 0 0 1.5708
+      children [
+        Shape {
+          appearance USE CONVEYOR_ROLLER_APPEARANCE
+          geometry USE CONVEYOR_ROLLER
+        }
+      ]
+    }
+    Pose {
+      translation 0.36 0 0.605
+      rotation 1 0 0 1.5708
+      children [
+        Shape {
+          appearance USE CONVEYOR_ROLLER_APPEARANCE
+          geometry USE CONVEYOR_ROLLER
+        }
+      ]
+    }
+    Pose {
+      translation 0.72 0 0.605
+      rotation 1 0 0 1.5708
+      children [
+        Shape {
+          appearance USE CONVEYOR_ROLLER_APPEARANCE
+          geometry USE CONVEYOR_ROLLER
+        }
+      ]
+    }
+    Pose {
+      translation 1.08 0 0.605
+      rotation 1 0 0 1.5708
+      children [
+        Shape {
+          appearance USE CONVEYOR_ROLLER_APPEARANCE
+          geometry USE CONVEYOR_ROLLER
+        }
+      ]
+    }
+    Pose {
+      translation 1.18 0 0.48
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.12 0.16 0.2
+            roughness 0.3
+            metalness 0.62
+          }
+          geometry Box {
+            size 0.22 0.28 0.22
+          }
+        }
+      ]
+    }
+    Track {
+      translation -5.753476433429601e-07 0 0.6396816259127883
+      rotation 4.7261957095777134e-15 1 6.959028716451293e-16 5.323052835109367e-06
+      children [
+        DEF CONVEYOR_BELT_SURFACE Shape {
+          appearance PBRAppearance {
+            baseColor 0.075 0.08 0.085
+            roughness 0.92
+            metalness 0
+          }
+          geometry Box {
+            size 2.4 0.58 0.05
+          }
+        }
+      ]
+      name "moving_conveyor_belt"
+      contactMaterial "conveyor_belt_material"
+      boundingObject USE CONVEYOR_BELT_SURFACE
+      physics Physics {
+        density -1
+        mass 20
+      }
+      device [
+        LinearMotor {
+          name "conveyor_motor"
+          maxVelocity 0.1
+          maxForce 250
+        }
+      ]
+      linearVelocity 3.842413830631664e-06 1.5705039009177803e-20 1.4361804563259284e-05
+      angularVelocity 7.862198194143484e-19 -1.7149306646914276e-05 1.0653072135187928e-19
+    }
+  ]
+  name "conveyor_belt"
+  boundingObject Group {
+    children [
+      Pose {
+        translation 0 -0.32 0.53
+        children [
+          Box {
+            size 2.6 0.08 0.14
+          }
+        ]
+      }
+      Pose {
+        translation 0 0.32 0.53
+        children [
+          Box {
+            size 2.6 0.08 0.14
+          }
+        ]
+      }
+      Pose {
+        translation -1.05 -0.28 0.25
+        children [
+          Box {
+            size 0.09 0.09 0.5
+          }
+        ]
+      }
+      Pose {
+        translation -1.05 0.28 0.25
+        children [
+          Box {
+            size 0.09 0.09 0.5
+          }
+        ]
+      }
+      Pose {
+        translation 1.05 -0.28 0.25
+        children [
+          Box {
+            size 0.09 0.09 0.5
+          }
+        ]
+      }
+      Pose {
+        translation 1.05 0.28 0.25
+        children [
+          Box {
+            size 0.09 0.09 0.5
+          }
+        ]
+      }
+      Pose {
+        translation 0 -0.335 0.76
+        children [
+          Box {
+            size 2.6 0.04 0.055
+          }
+        ]
+      }
+      Pose {
+        translation 0 0.335 0.76
+        children [
+          Box {
+            size 2.6 0.04 0.055
+          }
+        ]
+      }
+    ]
+  }
+  controller "robot_arm_controller"
+  supervisor TRUE
+}
+Solid {
+  translation 1.3308021087976998 -1.0500000000000007 0.0798625485134421
+  rotation 2.2399160662948866e-16 1 -1.7048148679156532e-18 -3.1415913866876277
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.88 0.12 0.08
+        roughness 0.62
+        metalness 0
+      }
+      geometry DEF FACTORY_PACKAGE_BOX Box {
+        size 0.18 0.16 0.16
+      }
+    }
+  ]
+  name "red_conveyor_box"
+  boundingObject USE FACTORY_PACKAGE_BOX
+  physics Physics {
+    density -1
+    mass 0.35
+  }
+  linearVelocity -7.914142062898974e-07 1.3099358361258268e-17 8.71735046309464e-07
+  angularVelocity -4.523637708923411e-16 -9.892609987771162e-06 2.3138186372258934e-16
+}
+Solid {
+  translation 1.1549148193868901 -1.0500000000000007 0.08986256938574487
+  rotation 3.970629558629916e-16 0.9999999999999999 -3.7434143051631994e-16 1.5707974479187903
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.1 0.72 0.2
+        roughness 0.62
+        metalness 0
+      }
+      geometry USE FACTORY_PACKAGE_BOX
+    }
+  ]
+  name "green_conveyor_box"
+  boundingObject USE FACTORY_PACKAGE_BOX
+  physics Physics {
+    density -1
+    mass 0.35
+  }
+  linearVelocity -7.877521464379466e-07 3.4884066345805155e-17 7.085305111589324e-07
+  angularVelocity -8.859259794505031e-16 -8.752741834962112e-06 4.769322393692893e-17
+}
+Solid {
+  translation 0.8168304018858463 -1.05 0.08986255519876571
+  rotation 1.291655410301792e-15 -1 1.2853028371910784e-15 1.5707950989576813
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.08 0.32 0.9
+        roughness 0.62
+        metalness 0
+      }
+      geometry USE FACTORY_PACKAGE_BOX
+    }
+  ]
+  name "blue_conveyor_box"
+  boundingObject USE FACTORY_PACKAGE_BOX
+  physics Physics {
+    density -1
+    mass 0.35
+  }
+  linearVelocity -8.627337328765328e-07 -5.658551476279914e-17 8.194612941386607e-07
+  angularVelocity 6.822387180522826e-16 -9.585864881614152e-06 4.8885207985083295e-17
+}

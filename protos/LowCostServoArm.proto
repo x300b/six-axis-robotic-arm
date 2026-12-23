@@ -1,0 +1,175 @@
+#VRML_SIM R2025a utf8
+
+PROTO LowCostServoArm [
+  field SFVec3f translation 0 0 0
+  field SFRotation rotation 0 0 1 0
+  field SFVec3f scale 1 1 1
+]
+{
+  Transform {
+    translation IS translation
+    rotation IS rotation
+    scale IS scale
+    children [
+      Pose {
+        translation 0 -0.095 0
+        children [
+          Shape {
+            appearance DEF BLACK_BRACKET PBRAppearance {
+              baseColor 0.018 0.021 0.025
+              roughness 0.3
+              metalness 0.72
+            }
+            geometry DEF LINK_PLATE Box {
+              size 0.16 0.025 0.56
+            }
+          }
+        ]
+      }
+      Pose {
+        translation 0 0.095 0
+        children [
+          Shape {
+            appearance USE BLACK_BRACKET
+            geometry USE LINK_PLATE
+          }
+        ]
+      }
+      Pose {
+        translation 0 0 -0.245
+        children [
+          Shape {
+            appearance USE BLACK_BRACKET
+            geometry DEF CROSS_PLATE Box {
+              size 0.18 0.19 0.035
+            }
+          }
+        ]
+      }
+      Pose {
+        translation 0 0 0.245
+        children [
+          Shape {
+            appearance USE BLACK_BRACKET
+            geometry USE CROSS_PLATE
+          }
+        ]
+      }
+      Pose {
+        translation 0 0 -0.218
+        children [
+          Shape {
+            appearance DEF BRACKET_METAL PBRAppearance {
+              baseColor 0.48 0.51 0.54
+              roughness 0.18
+              metalness 0.9
+            }
+            geometry DEF SPACER_SHAFT Cylinder {
+              height 0.19
+              radius 0.012
+              subdivision 16
+            }
+          }
+        ]
+      }
+      Pose {
+        translation 0 0 0.218
+        children [
+          Shape {
+            appearance USE BRACKET_METAL
+            geometry USE SPACER_SHAFT
+          }
+        ]
+      }
+      Pose {
+        translation 0 0 0.28
+        children [
+          Shape {
+            appearance USE BRACKET_METAL
+            geometry Cylinder {
+              height 0.23
+              radius 0.032
+              subdivision 20
+            }
+          }
+        ]
+      }
+      Pose {
+        translation -0.052 -0.114 -0.205
+        children [
+          Shape {
+            appearance USE BRACKET_METAL
+            geometry DEF BRACKET_BOLT Cylinder {
+              height 0.012
+              radius 0.009
+              subdivision 12
+            }
+          }
+        ]
+      }
+      Pose {
+        translation 0.052 -0.114 -0.205
+        children [
+          Shape {
+            appearance USE BRACKET_METAL
+            geometry USE BRACKET_BOLT
+          }
+        ]
+      }
+      Pose {
+        translation -0.052 -0.114 0.205
+        children [
+          Shape {
+            appearance USE BRACKET_METAL
+            geometry USE BRACKET_BOLT
+          }
+        ]
+      }
+      Pose {
+        translation 0.052 -0.114 0.205
+        children [
+          Shape {
+            appearance USE BRACKET_METAL
+            geometry USE BRACKET_BOLT
+          }
+        ]
+      }
+      Pose {
+        translation -0.052 0.114 -0.205
+        children [
+          Shape {
+            appearance USE BRACKET_METAL
+            geometry USE BRACKET_BOLT
+          }
+        ]
+      }
+      Pose {
+        translation 0.052 0.114 -0.205
+        children [
+          Shape {
+            appearance USE BRACKET_METAL
+            geometry USE BRACKET_BOLT
+          }
+        ]
+      }
+      Pose {
+        translation -0.052 0.114 0.205
+        children [
+          Shape {
+            appearance USE BRACKET_METAL
+            geometry USE BRACKET_BOLT
+          }
+        ]
+      }
+      Pose {
+        translation 0.052 0.114 0.205
+        children [
+          Shape {
+            appearance USE BRACKET_METAL
+            geometry USE BRACKET_BOLT
+          }
+        ]
+      }
+    ]
+  }
+}

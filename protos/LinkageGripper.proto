@@ -1,0 +1,189 @@
+#VRML_SIM R2025a utf8
+
+PROTO LinkageGripper [
+  field SFVec3f translation 0 0 0
+  field SFRotation rotation 0 0 1 0
+  field SFVec3f padTranslation -0.029 0 0.18
+  field SFRotation padRotation 0 1 0 -1.5708
+  field SFString touchSensorName "finger_touch"
+]
+{
+  Pose {
+    translation IS translation
+    rotation IS rotation
+    children [
+      Pose {
+        translation 0 0 0.02
+        children [
+          Shape {
+            appearance DEF GRIPPER_METAL PBRAppearance {
+              baseColor 0.018 0.021 0.025
+              roughness 0.32
+              metalness 0.7
+            }
+            geometry Box {
+              size 0.055 0.13 0.04
+            }
+          }
+        ]
+      }
+      Pose {
+        translation -0.012 -0.038 0.09
+        rotation 0 1 0 -0.22
+        children [
+          Shape {
+            appearance USE GRIPPER_METAL
+            geometry DEF LINK_BAR Box {
+              size 0.022 0.024 0.13
+            }
+          }
+        ]
+      }
+      Pose {
+        translation -0.012 0.038 0.09
+        rotation 0 1 0 -0.22
+        children [
+          Shape {
+            appearance USE GRIPPER_METAL
+            geometry USE LINK_BAR
+          }
+        ]
+      }
+      Pose {
+        translation 0.012 -0.038 0.115
+        rotation 0 1 0 0.18
+        children [
+          Shape {
+            appearance USE GRIPPER_METAL
+            geometry DEF PARALLEL_LINK Box {
+              size 0.018 0.024 0.105
+            }
+          }
+        ]
+      }
+      Pose {
+        translation 0.012 0.038 0.115
+        rotation 0 1 0 0.18
+        children [
+          Shape {
+            appearance USE GRIPPER_METAL
+            geometry USE PARALLEL_LINK
+          }
+        ]
+      }
+      Pose {
+        translation 0 0 0.18
+        children [
+          Shape {
+            appearance USE GRIPPER_METAL
+            geometry Box {
+              size 0.05 0.08 0.14
+            }
+          }
+        ]
+      }
+      TouchSensor {
+        translation IS padTranslation
+        rotation IS padRotation
+        name IS touchSensorName
+        type "force"
+        lookupTable [
+        ]
+        resolution 0.001
+        contactMaterial "gripper_pad"
+        children [
+          Shape {
+            appearance DEF GRIPPER_PAD PBRAppearance {
+              baseColor 0.045 0.05 0.055
+              roughness 0.94
+              metalness 0
+            }
+            geometry Box {
+              size 0.09 0.065 0.008
+            }
+          }
+        ]
+        boundingObject Box {
+          size 0.09 0.065 0.008
+        }
+        physics Physics {
+          density -1
+          mass 0.015
+          centerOfMass [
+            0 0 0
+          ]
+        }
+      }
+      Pose {
+        translation 0 -0.052 0.055
+        children [
+          Shape {
+            appearance DEF GRIPPER_FASTENER PBRAppearance {
+              baseColor 0.56 0.59 0.62
+              roughness 0.18
+              metalness 0.9
+            }
+            geometry DEF GRIPPER_BOLT Cylinder {
+              height 0.014
+              radius 0.009
+              subdivision 12
+            }
+          }
+        ]
+      }
+      Pose {
+        translation 0 0.052 0.055
+        children [
+          Shape {
+            appearance USE GRIPPER_FASTENER
+            geometry USE GRIPPER_BOLT
+          }
+        ]
+      }
+      Pose {
+        translation 0 -0.052 0.135
+        children [
+          Shape {
+            appearance USE GRIPPER_FASTENER
+            geometry USE GRIPPER_BOLT
+          }
+        ]
+      }
+      Pose {
+        translation 0 0.052 0.135
+        children [
+          Shape {
+            appearance USE GRIPPER_FASTENER
+            geometry USE GRIPPER_BOLT
+          }
+        ]
+      }
+      Pose {
+        translation 0 -0.047 0.22
+        children [
+          Shape {
+            appearance USE GRIPPER_FASTENER
+            geometry Cylinder {
+              height 0.012
+              radius 0.008
+              subdivision 12
+            }
+          }
+        ]
+      }
+      Pose {
+        translation 0 0.047 0.22
+        children [
+          Shape {
+            appearance USE GRIPPER_FASTENER
+            geometry Cylinder {
+              height 0.012
+              radius 0.008
+              subdivision 12
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

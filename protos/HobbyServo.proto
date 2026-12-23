@@ -1,0 +1,168 @@
+#VRML_SIM R2025a utf8
+
+PROTO HobbyServo [
+  field SFVec3f translation 0 0 0
+  field SFRotation rotation 0 0 1 0
+]
+{
+  Pose {
+    translation IS translation
+    rotation IS rotation
+    children [
+      Shape {
+        appearance DEF SERVO_BODY PBRAppearance {
+          baseColor 0.025 0.028 0.032
+          roughness 0.34
+          metalness 0.48
+        }
+        geometry Box {
+          size 0.18 0.12 0.1
+        }
+      }
+      Pose {
+        translation -0.105 0 -0.02
+        children [
+          Shape {
+            appearance USE SERVO_BODY
+            geometry DEF SERVO_EAR Box {
+              size 0.03 0.12 0.026
+            }
+          }
+        ]
+      }
+      Pose {
+        translation 0.105 0 -0.02
+        children [
+          Shape {
+            appearance USE SERVO_BODY
+            geometry USE SERVO_EAR
+          }
+        ]
+      }
+      Pose {
+        translation 0 0 0.053
+        rotation 1 0 0 1.5708
+        children [
+          Shape {
+            appearance DEF SERVO_METAL PBRAppearance {
+              baseColor 0.54 0.57 0.6
+              roughness 0.2
+              metalness 0.86
+            }
+            geometry Cylinder {
+              height 0.018
+              radius 0.016
+              subdivision 20
+            }
+          }
+        ]
+      }
+      Pose {
+        translation 0 0 0.067
+        rotation 1 0 0 1.5708
+        children [
+          Shape {
+            appearance USE SERVO_METAL
+            geometry Cylinder {
+              height 0.012
+              radius 0.048
+              subdivision 24
+            }
+          }
+        ]
+      }
+      Pose {
+        translation 0 0 0.075
+        rotation 1 0 0 1.5708
+        children [
+          Shape {
+            appearance DEF SERVO_DARK PBRAppearance {
+              baseColor 0.055 0.06 0.066
+              roughness 0.42
+              metalness 0.54
+            }
+            geometry Cylinder {
+              height 0.007
+              radius 0.012
+              subdivision 16
+            }
+          }
+        ]
+      }
+      Pose {
+        translation -0.068 -0.042 0.055
+        rotation 1 0 0 1.5708
+        children [
+          Shape {
+            appearance USE SERVO_METAL
+            geometry DEF SERVO_SCREW Cylinder {
+              height 0.009
+              radius 0.007
+              subdivision 12
+            }
+          }
+        ]
+      }
+      Pose {
+        translation 0.068 -0.042 0.055
+        rotation 1 0 0 1.5708
+        children [
+          Shape {
+            appearance USE SERVO_METAL
+            geometry USE SERVO_SCREW
+          }
+        ]
+      }
+      Pose {
+        translation -0.068 0.042 0.055
+        rotation 1 0 0 1.5708
+        children [
+          Shape {
+            appearance USE SERVO_METAL
+            geometry USE SERVO_SCREW
+          }
+        ]
+      }
+      Pose {
+        translation 0.068 0.042 0.055
+        rotation 1 0 0 1.5708
+        children [
+          Shape {
+            appearance USE SERVO_METAL
+            geometry USE SERVO_SCREW
+          }
+        ]
+      }
+      Pose {
+        translation -0.045 -0.063 -0.028
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.58 0.08 0.035
+              roughness 0.62
+              metalness 0
+            }
+            geometry Box {
+              size 0.012 0.018 0.045
+            }
+          }
+        ]
+      }
+      Pose {
+        translation -0.025 -0.063 -0.028
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.9 0.48 0.035
+              roughness 0.62
+              metalness 0
+            }
+            geometry Box {
+              size 0.012 0.018 0.045
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
